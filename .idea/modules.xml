@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/Java-to-microservices.iml" filepath="$PROJECT_DIR$/.idea/Java-to-microservices.iml" />
+      <module fileurl="file://$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" filepath="$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" />
+    </modules>
+  </component>
+</project>

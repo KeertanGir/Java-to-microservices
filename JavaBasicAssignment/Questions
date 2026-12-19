@@ -1,0 +1,19 @@
+1. Temperature Converter
+Write a Java program that accepts a temperature value in Celsius from the user and converts it into Fahrenheit. Display both the Celsius and Fahrenheit values formatted to two decimal places.
+
+2. Number Analyzer
+Create a program that takes an integer as input and determines whether the number is positive, negative, or zero. The program should also display whether the number is even or odd.
+
+3. Menu-Driven Calculator Using
+Create a menu-driven calculator program that repeatedly displays the following options: Addition, Subtraction, Multiplication, Division, and Exit. The program should take the user’s choice and two numbers as input, perform the selected operation and continue running until the user selects Exit. Handle invalid menu choices and division by zero appropriately.
+
+4. Multiplication Table Generator
+Write a program that accepts a positive integer from the user and prints its multiplication table up to 10. If the user enters a negative number or zero, the program should repeatedly prompt for a valid positive number before generating the table.
+
+ 5. Number Pattern and Validation Program
+Write a program that asks the user to enter a positive integer. If the entered number is invalid (zero or negative), the program should continue asking until a valid number is provided. Once valid, print a number pattern such as the following:
+
+1
+1 2
+1 2 3
+1 2 3 4
