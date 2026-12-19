@@ -48,6 +48,9 @@ while(flag) {
             var b = sc.nextInt();
             division(a, b);
         }
+        default ->  {
+            System.out.println( "Invalid Option / Choice" );
+        }
     }
 
 }
