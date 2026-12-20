@@ -6,6 +6,7 @@
       <module fileurl="file://$PROJECT_DIR$/Exceptions/Exceptions.iml" filepath="$PROJECT_DIR$/Exceptions/Exceptions.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/Java-to-microservices.iml" filepath="$PROJECT_DIR$/.idea/Java-to-microservices.iml" />
       <module fileurl="file://$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" filepath="$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" />
+      <module fileurl="file://$PROJECT_DIR$/MiniProjectBankApp/MiniProjectBankApp.iml" filepath="$PROJECT_DIR$/MiniProjectBankApp/MiniProjectBankApp.iml" />
       <module fileurl="file://$PROJECT_DIR$/OOPS/OOPS.iml" filepath="$PROJECT_DIR$/OOPS/OOPS.iml" />
     </modules>
   </component>
