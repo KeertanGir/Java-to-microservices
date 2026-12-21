@@ -1,0 +1,23 @@
+1. Product Catalog Application
+Develop a program that manages product details such as product ID, name, and price.
+The program should allow multiple products to be created and display their details in a structured format.
+
+2. Area Calculator System
+Create an application that calculates the area of different shapes such as a circle and a rectangle.
+The program should allow the user to choose the shape, enter required dimensions, and display the
+calculated area.
+
+3. Movie Directory Application
+Build a program that allows users to maintain a list of movies with details such as id, title, and rating.
+The program should allow adding new movies, removing a movie using its id, and displaying movies that meet
+a minimum rating entered by the user.
+
+4. Shopping Cart Application
+Design a console-based shopping cart system where users can add items with prices, update item quantities,
+remove items, and display the total bill amount at checkout.
+
+5. Rating Validation System
+Create an application where users can enter ratings for multiple items.
+Ratings must be between 1 and 5. If an invalid rating is entered, the program should display a
+meaningful error message and allow the user to continue without terminating the application.
+
