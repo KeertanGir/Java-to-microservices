@@ -1,0 +1,76 @@
+Problem Statement
+BrightPath Institute wants to replace its manual enrollment process with a Java-based console application. Currently, student registrations are recorded manually, which leads to duplicate enrollments, overfilled courses, and errors when dropping students from courses.
+
+The institute requires a system that allows an administrator to manage students, courses, and enrollments through user input in the console. The system must validate all operations and prevent invalid actions.
+
+The application should run continuously until the administrator chooses to exit.
+
+Your Task
+Develop a Java console application that performs the following operations using user input:
+
+Display a menu with options such as:
+
+Add Student
+
+Add Course
+
+Enroll Student in Course
+
+Drop Student from Course
+
+View Student Details
+
+Exit
+
+When adding a student:
+
+Accept student ID and student name from the user.
+
+When adding a course:
+
+Accept course ID, course name, and maximum capacity from the user.
+
+When enrolling a student:
+
+Ask for student ID and course ID.
+
+Prevent enrollment if:
+
+The student does not exist
+
+The course does not exist
+
+The course has reached maximum capacity
+
+The student is already enrolled in the course
+
+When dropping a student from a course:
+
+Ask for student ID and course ID.
+
+Prevent the operation if the student is not enrolled in the course.
+
+When viewing student details:
+
+Display student information along with enrolled courses.
+
+The program must:
+
+Handle invalid input without crashing.
+
+Continue running until the user selects Exit.
+
+Submission Requirements
+Submit a single Java file containing your complete program.
+
+The file must compile and run successfully.
+
+The program must execute through the console using user input.
+
+All required operations must function correctly.
+
+The console output should clearly demonstrate system behavior.
+
+Code should be clean, structured, and readable.
+
+Use meaningful names and proper indentation.

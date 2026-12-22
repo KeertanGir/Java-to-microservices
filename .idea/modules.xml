@@ -9,6 +9,7 @@
       <module fileurl="file://$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" filepath="$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" />
       <module fileurl="file://$PROJECT_DIR$/MiniProjectBankApp/MiniProjectBankApp.iml" filepath="$PROJECT_DIR$/MiniProjectBankApp/MiniProjectBankApp.iml" />
       <module fileurl="file://$PROJECT_DIR$/OOPS/OOPS.iml" filepath="$PROJECT_DIR$/OOPS/OOPS.iml" />
+      <module fileurl="file://$PROJECT_DIR$/StudentCourseRegistrationSystem/StudentCourseRegistrationSystem.iml" filepath="$PROJECT_DIR$/StudentCourseRegistrationSystem/StudentCourseRegistrationSystem.iml" />
     </modules>
   </component>
 </project>
