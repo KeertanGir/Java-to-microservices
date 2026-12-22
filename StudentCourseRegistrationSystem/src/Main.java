@@ -1,4 +1,3 @@
-import java.awt.*;
 import java.util.*;
 
 
@@ -8,14 +7,20 @@ public class Main {
     static HashSet<Course> courses = new HashSet<>();
     static Scanner sc = new Scanner(System.in);
 
-    static void main() {
+    public static void main(String[] args) {
 
-        int choice;
+        int choice = 0;
 
         do {
             showMenu();
             System.out.print( "Enter Your Choice : " );
-            choice  = sc.nextInt();
+            try {
+                choice = Integer.parseInt( sc.nextLine());
+            }catch(NumberFormatException ex){
+                System.out.println("Please Enter Valid Number");
+                continue;
+            }
+
             handleChoice(choice);
 
         }while (choice !=6);
@@ -38,8 +43,8 @@ public class Main {
                 enrollStudentInCourse();
             }
             case 4 -> {
-                System.out.println("Drop Student from Course");
-//                dropStudentFromCourse();
+//                System.out.println("Drop Student from Course");
+                dropStudentFromCourse();
             }
             case 5 -> {
 //                System.out.println("View Student Details");
@@ -67,17 +72,17 @@ public class Main {
 
         Student newStudent = new Student();
 
-        newStudent.setId(studentId);
-        newStudent.setName(studentName);
+        try {
+            newStudent.setId(studentId);
+            newStudent.setName(studentName);
+        }catch (NumberFormatException ex){
+            System.out.println("Enter Valid Number");
+        }
 
         try {
 
             if (!students.isEmpty()) {
                 students.forEach(student -> {
-                    if(student.getId().equals(newStudent.getId()) && student.getName().equals(newStudent.getName())){
-                        throw new StudentAlreadyExistException("This Student Already Exist");
-                    }
-
                     if(student.getId().equals(newStudent.getId())){
                         throw new StudentIdAlreadyUsedException("This Student Id is Used");
                     }
@@ -96,44 +101,46 @@ public class Main {
     }
 
     private static void addCourse() {
-        System.out.print("Enter Course id : ");
-        Long courseId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Enter Course Name : ");
-        String courseName = sc.nextLine();
-        System.out.print("Enter Maximum Capacity of Course : ");
-        int totalCapacity = sc.nextInt();
 
-        Course newCourse = new Course();
+        try {
+            System.out.print("Enter Course id : ");
+            Long courseId = Long.parseLong(sc.nextLine());
+            System.out.print("Enter Course Name : ");
+            String courseName = sc.nextLine();
+            System.out.print("Enter Maximum Capacity of Course : ");
+            int totalCapacity = Integer.parseInt(sc.nextLine());
 
-        newCourse.setCourseId(courseId);
-        newCourse.setCourseName(courseName);
-        newCourse.setTotalCapacity(totalCapacity);
+            Course newCourse = new Course();
 
-        try{
-            if(!courses.isEmpty()){
+                newCourse.setCourseId(courseId);
+                newCourse.setCourseName(courseName);
+                newCourse.setTotalCapacity(totalCapacity);
 
-                courses.forEach(course -> {
-                    if(course.getCourseId().equals(newCourse.getCourseId()) && course.getCourseName().equals(newCourse.getCourseName())){
-                        throw new CourseAlreadyExistException("This Course Already Exist!");
-                    }
-                    if(course.getCourseId().equals(newCourse.getCourseId())){
-                        throw new CourseIdAlreadyUsedException("This Course Id Already Used!");
-                    }
-                });
 
-                courses.add(newCourse);
-                System.out.println("Course Added Successfully");
-            }else {
-                courses.add(newCourse);
-                System.out.println("Course Added Successfully");
+            try {
+                if (!courses.isEmpty()) {
+
+                    courses.forEach(course -> {
+                        if (course.getCourseId().equals(newCourse.getCourseId())) {
+                            throw new CourseIdAlreadyUsedException("This Course Id Already Used!");
+                        }
+                    });
+
+                    courses.add(newCourse);
+                    System.out.println("Course Added Successfully");
+                } else {
+                    courses.add(newCourse);
+                    System.out.println("Course Added Successfully");
+                }
+            } catch (CourseAlreadyExistException | CourseIdAlreadyUsedException exception) {
+                System.out.println(exception.getMessage());
             }
-        }catch (CourseAlreadyExistException | CourseIdAlreadyUsedException exception){
-            System.out.println(exception.getMessage());
+            courses.forEach(course -> {
+                System.out.println(course.getCourseId() + " ->  " + course.getCourseName());
+            });
+        }catch (NumberFormatException exception){
+            System.out.println("Use Valid Numbers");
         }
-        courses.forEach(course -> {
-            System.out.println(course.getCourseId() + " ->  " + course.getCourseName() );
-        });
 
     }
 
@@ -149,7 +156,7 @@ public class Main {
             Course findedCourse = null;
         };
 
-        int stdIdx = 0 ;
+//        int stdIdx = 0 ;
 
         boolean isStudentExist = false;
         boolean isCourseExist = false;
@@ -159,7 +166,6 @@ public class Main {
                 ref.finded = student1;
                 isStudentExist = true;
             }
-            stdIdx++;
         }
         for(Course course : courses){
             if(course.getCourseId().equals(courseId)){
@@ -176,23 +182,44 @@ public class Main {
                 throw new CourseNotFoundException("Course Not Found By this Id");
             }
 
-            courses.forEach(course -> {
-                if(course.getStudents() != null) {
-                    if (course.getTotalCapacity() == course.getStudents().size()) {
-                        throw new CourseCapacityFullException("Course Capacity is Full Now");
-                    }
-                }
-            });
+//            courses.forEach(course -> {
+//                if(course.getStudents() != null) {
+//                    if (course.getTotalCapacity() == course.getStudents().size()) {
+//                        throw new CourseCapacityFullException("Course Capacity is Full Now");
+//                    }
+//                }
+//            });
 
-            students.forEach(student -> {
-                if(student.getEnrolledCourses() != null && student.getId().equals(studentId) ) {
-                    student.getEnrolledCourses().forEach(course -> {
-                        if (course.getCourseId().equals(courseId)) {
-                            throw new StudentAlreadyExistException("Student Is Already Enrolled In This Course");
-                        }
-                    });
+//            if(ref.findedCourse.getStudents() != null) {
+//                if (ref.findedCourse.getTotalCapacity() == ref.findedCourse.getStudents().size()) {
+//                    throw new CourseCapacityFullException("Course Capacity is Full Now");
+//                }
+//            }
+
+            if(ref.findedCourse.getStudents() != null &&
+                    ref.findedCourse.getStudents().size()
+                            >= ref.findedCourse.getTotalCapacity()) {
+
+                throw new CourseCapacityFullException(
+                        "Course Capacity is Full Now"
+                );
+            }
+
+//            students.forEach(student -> {
+//                if(student.getEnrolledCourses() != null && student.getId().equals(studentId) ) {
+//                    student.getEnrolledCourses().forEach(course -> {
+//                        if (course.getCourseId().equals(courseId)) {
+//                            throw new StudentAlreadyExistException("Student Is Already Enrolled In This Course");
+//                        }
+//                    });
+//                }
+//            });
+
+            if(ref.finded.getEnrolledCourses() != null) {
+                if (ref.finded.getEnrolledCourses().contains(ref.findedCourse)) {
+                    throw new StudentAlreadyExistException("Student Is Already Enrolled In This Course");
                 }
-            });
+            }
 
 
 
@@ -208,27 +235,99 @@ public class Main {
 
 
             ref.finded.setEnrolledCourses(enrolledCourses);
+
             System.out.println(ref.finded.getEnrolledCourses());
-            students.set(stdIdx-1, ref.finded);
 
 
-            courses.forEach(course -> {
-                HashSet<Student> courseStudents = new HashSet<>();
-                if(course.getStudents() == null){
-                    courseStudents.add(ref.finded);
-                }else{
-                    courseStudents = course.getStudents();
-                    courseStudents.add(ref.finded);
-                }
+            HashSet<Student> courseStudents = new HashSet<>();
+            if(ref.findedCourse.getStudents() == null) {
+                ref.findedCourse.setStudents(new HashSet<>());
+            }
 
-                course.setStudents(courseStudents);
-            });
+            ref.findedCourse.getStudents().add(ref.finded);
+//            courses.forEach(course -> {
+//
+//                if(course.getStudents() == null){
+//                    courseStudents.add(ref.finded);
+//                }else{
+//                    courseStudents = course.getStudents();
+//                    courseStudents.add(ref.finded);
+//                }
+//
+//                course.setStudents(courseStudents);
+//            });
 
             System.out.println("Student Enrolled Succesfully");
 
         }catch (StudentNotFoundException | CourseNotFoundException | CourseCapacityFullException | StudentAlreadyExistException  exception){
             System.out.println(exception.getMessage());
         }
+
+
+
+
+    }
+
+    private static void dropStudentFromCourse() {
+
+        System.out.print("Enter Student Id : ");
+        sc.nextLine();
+        String studentId = sc.nextLine();
+        System.out.print("Enter Course Id : ");
+        String courseId = sc.nextLine();
+
+        var ref = new Object() {
+            Student finded = null;
+            Course findedCourse = null;
+        };
+
+        try {
+            long stdId = Long.parseLong(studentId);
+            long crsId = Long.parseLong(courseId);
+
+            for (Student student1 : students) {
+                if (student1.getId().equals(stdId)) {
+                    ref.finded = student1;
+
+                }
+            }
+            for(Course course : courses){
+                if(course.getCourseId().equals(crsId)){
+                    ref.findedCourse = course;
+                }
+            }
+
+            if (ref.finded == null) {
+                System.out.println("Student Not Found");
+                return;
+            }
+
+            if (ref.findedCourse == null) {
+                System.out.println("Course Not Found");
+                return;
+            }
+
+            if(ref.findedCourse.getStudents() == null || ref.finded.getEnrolledCourses() == null){
+                System.out.println("Student is not enrolled in this course");
+                return;
+            }
+
+            if(ref.finded.getEnrolledCourses().contains(ref.findedCourse) && ref.findedCourse.getStudents().contains(ref.finded)){
+                ref.finded.getEnrolledCourses().remove(ref.findedCourse);
+                ref.findedCourse.getStudents().remove(ref.finded);
+                System.out.println("Course Removed SucessFulyy From Student");
+            }
+
+
+        }catch (NumberFormatException exception){
+            System.out.println("Please Ender in Numbers ");
+        }
+
+
+
+
+
+
 
 
 
@@ -280,11 +379,13 @@ class Student{
     }
 
     public void setId(Long id) {
-        if(id > 0){
-            this.id = id;
-        }else {
-            System.out.println("Id Should be Geater the 0");
+        if(id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Student ID must be greater than zero"
+            );
         }
+
+        this.id = id;
     }
 
     public String getName() {
@@ -292,11 +393,13 @@ class Student{
     }
 
     public void setName(String name) {
-        if(!name.isBlank() && !name.equals(" ")) {
-            this.name = name;
-        }else {
-            System.out.println("Blank Name is Not allowed");
+        if(name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Student name cannot be blank"
+            );
         }
+
+        this.name = name.trim();
     }
 
     public HashSet<Course> getEnrolledCourses() {
@@ -307,16 +410,18 @@ class Student{
         this.enrolledCourses = enrolledCourses;
     }
 
-    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
+
         Student student = (Student) o;
-        return Objects.equals(id, student.id) && Objects.equals(name, student.name) && Objects.equals(enrolledCourses, student.enrolledCourses);
+
+        return Objects.equals(id, student.id)
+                && Objects.equals(name, student.name)
+                && Objects.equals(enrolledCourses, student.enrolledCourses);
     }
 
-    @Override
     public int hashCode() {
-        return Objects.hash(id, name, enrolledCourses);
+        return Objects.hash(id);
     }
 }
 
@@ -373,7 +478,7 @@ class Course{
 
     @Override
     public int hashCode() {
-        return Objects.hash(courseId, courseName, totalCapacity, students);
+        return Objects.hash(courseId);
     }
 }
 
