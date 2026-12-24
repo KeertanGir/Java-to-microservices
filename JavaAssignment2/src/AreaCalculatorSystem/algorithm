@@ -1,0 +1,40 @@
+
+START
+
+1. Create abstract class Shape.
+2. Declare abstract method calculateArea().
+
+3. Create Circle class:
+      Extend Shape.
+      Store radius.
+      Override calculateArea().
+
+4. Create Rectangle class:
+      Extend Shape.
+      Store length and width.
+      Override calculateArea().
+
+5. Create Triangle class:
+      Extend Shape.
+      Store base and height.
+      Override calculateArea().
+
+6. Create Square class:
+      Extend Shape.
+      Store side.
+      Override calculateArea().
+
+7. In Main:
+      Display menu.
+      Take user's choice.
+
+8. Based on choice:
+      Create the appropriate shape object.
+      Take required dimensions.
+      Call calculateArea().
+
+9. Display calculated area.
+
+10. Repeat until user chooses Exit.
+
+END
