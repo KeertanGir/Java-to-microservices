@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/CollectionFrameWork/CollectionFrameWork.iml" filepath="$PROJECT_DIR$/CollectionFrameWork/CollectionFrameWork.iml" />
       <module fileurl="file://$PROJECT_DIR$/Exceptions/Exceptions.iml" filepath="$PROJECT_DIR$/Exceptions/Exceptions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/FunctionalProgramming/FunctionalProgramming.iml" filepath="$PROJECT_DIR$/FunctionalProgramming/FunctionalProgramming.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/Java-to-microservices.iml" filepath="$PROJECT_DIR$/.idea/Java-to-microservices.iml" />
       <module fileurl="file://$PROJECT_DIR$/JavaAssignment2/JavaAssignment2.iml" filepath="$PROJECT_DIR$/JavaAssignment2/JavaAssignment2.iml" />
       <module fileurl="file://$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" filepath="$PROJECT_DIR$/JavaBasicAssignment/JavaBasicAssignment.iml" />
