@@ -1,5 +1,5 @@
 1. Product Catalog Application
-Develop a program that manages product details such as product ID, name, and price.
+Develop a program that manages product details such as product ID, title, and price.
 The program should allow multiple products to be created and display their details in a structured format.
 
 2. Area Calculator System

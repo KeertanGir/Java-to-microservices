@@ -24,11 +24,11 @@ Exit
 
 When adding a student:
 
-Accept student ID and student name from the user.
+Accept student ID and student title from the user.
 
 When adding a course:
 
-Accept course ID, course name, and maximum capacity from the user.
+Accept course ID, course title, and maximum capacity from the user.
 
 When enrolling a student:
 
