@@ -22,14 +22,15 @@ public class MovieDirectory {
             }
             handleChoice(choice);
 
-        }while(choice != 3);
+        }while(choice != 4);
     }
 
     static void showMenu(){
 
         System.out.println("1 :- Show Movies ");
         System.out.println("2 :- Add Movie ");
-
+        System.out.println("3 :- Remove Movie ");
+        System.out.println("4 :- Exit");
         System.out.println("Enter Your choice : ");
 
     }
@@ -39,7 +40,8 @@ public class MovieDirectory {
 
             case 1 -> showMovies();
             case 2 -> addMovie();
-
+            case 3 -> removeMovie();
+            case 4 -> System.out.println("Thank you for Using Movie Directory");
             default -> System.out.println("Invalid Choice. Enter Any Correct Choice");
         }
     }
@@ -77,5 +79,29 @@ public class MovieDirectory {
         movies.add(newMovie);
     }
 
+    static void removeMovie(){
+        System.out.print("Enter The Movie Id To Remove Movie : ");
+        Long id = 0l;
+        Movies found;
+        try{
+            id = Long.parseLong(sc.nextLine());
+            long finalid = id;
+            found = movies.stream().filter(movies1 -> movies1.getId() == finalid).findFirst().orElseThrow(() -> new RuntimeException("Not Found"));
+            if(movies.remove(found)){
+                System.out.println("Movie Removed Successfully");
+            }else {
+                System.out.println("Something Went Wrong");
+            }
+        }catch(NumberFormatException e){
+            System.out.println(e.getMessage());
+        }catch (RuntimeException ex){
+            System.out.println(ex.getMessage());
+        }
+
+
+
+
+
+    }
 
 }
