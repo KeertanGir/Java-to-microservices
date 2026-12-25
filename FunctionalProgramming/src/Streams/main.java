@@ -12,24 +12,23 @@ public class main {
 
         System.out.println(numbers);
 
-//        numbers.stream()
-//                .filter(n -> n > 20)
-//                .forEach(n-> System.out.println(n));
+        numbers.stream()
+                .filter(n -> n > 20)
+                .forEach(n-> System.out.println(n));
 
 
-//        numbers.stream()
-//                .map(n-> n*n)
-//                .forEach(n -> System.out.println(n));
+        numbers.stream()
+                .map(n-> n*n)
+                .forEach(n -> System.out.println(n));
 
-//        numbers.stream()
-//                .sorted()
-//                .forEach(n -> System.out.println(n));
+        numbers.stream()
+                .sorted()
+                .forEach(n -> System.out.println(n));
 
-//        numbers.stream()
-//                .filter(n -> n > 20)   // Predicate
-//                .map(n -> n * n)  // function
-//                .forEach(n-> System.out.println(n));  // Consumer
-
+        numbers.stream()
+                .filter(n -> n > 20)   // Predicate
+                .map(n -> n * n)  // function
+                .forEach(n-> System.out.println(n));  // Consumer
 
         List<Integer> grater = numbers.stream()
                 .filter(n -> n > 20)
