@@ -1,0 +1,9 @@
+A Stream is used to process the Collections of data in a Functional style
+
+A typical Stream has three stages:
+
+Stages                     |    Purpose
+___________________________|________________________
+Source                     |  Collection or array
+Intermediate Operations    | filter, map, sorted
+Terminal Operation         | forEach, collect
