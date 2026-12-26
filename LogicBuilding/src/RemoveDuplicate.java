@@ -19,6 +19,24 @@ public class RemoveDuplicate {
 
 
 
+        for (int i = 0; i < newArr.length - 1; i++) {
+            for (int j = 0; j < newArr.length - i - 1 ; j++) {
+
+                if( newArr[j] > newArr[j+1] ){
+                    int temp = newArr[j];
+                    newArr[j] = newArr[j+1];
+                    newArr[j+1] = temp;
+                }
+
+            }
+        }
+
+        for (int i = 0; i < newArr.length ;  i++) {
+            System.out.print(newArr[i]+ "  ");
+        }
+
+
+
 
 
 
