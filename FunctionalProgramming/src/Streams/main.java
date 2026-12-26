@@ -14,8 +14,7 @@ public class main {
 
         numbers.stream()
                 .filter(n -> n > 20)
-                .forEach(n-> System.out.println(n));
-
+                .forEach(n -> System.out.println(n));
 
         numbers.stream()
                 .map(n-> n*n)
